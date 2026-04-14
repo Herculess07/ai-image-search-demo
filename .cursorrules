@@ -1,0 +1,23 @@
+# Project Context
+We are building a Next.js (App Router) web application to demonstrate real-time AI chat with inline web image search, replicating the ChatGPT image search experience.
+
+# Architecture & Tech Stack
+- Frontend: Next.js (React), Tailwind CSS.
+- Backend: Next.js API Routes (Edge runtime preferred).
+- AI/Streaming: Vercel AI SDK (`ai` package).
+- LLM Provider: OpenAI API (gpt-4o-mini) or Google Gemini.
+- Search API: Serper.dev (Google Search API) to fetch image URLs.
+- UI Rendering: `react-markdown` to parse and render Markdown images `![alt](url)` streaming in real-time.
+
+# Core Mechanics (The Timeline)
+1. User sends a message.
+2. LLM recognizes the need for an image and triggers a "Tool Call" (web_search).
+3. Backend executes the Serper.dev API to find relevant image URLs.
+4. Backend injects the image URL into the LLM context.
+5. LLM streams the response back using Markdown format `![image](url)`.
+6. Frontend parses the Markdown stream and renders the `<img>` tag instantly.
+
+# Coding Guidelines
+- Write clean, modern, functional React components.
+- Use Server Actions or Route Handlers for API secrets.
+- Ensure the Markdown parser allows external image URLs.
